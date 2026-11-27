@@ -1,0 +1,33 @@
+name: Gno tests
+
+on:
+  push:
+    paths: ["gno/**", ".github/workflows/gno.yml"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GNOHOME: ${{ github.workspace }}/.gnohome
+      GNOROOT: ${{ github.workspace }}/.gnoroot
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the v1.8.0 standard library
+        run: |
+          git clone --depth 1 --branch v1.8.0 --filter=blob:none --sparse https://github.com/gnolang/gno.git .gnoroot
+          git -C .gnoroot sparse-checkout set gnovm/stdlibs gnovm/tests/stdlibs
+      - name: Install gno v1.8.0 (the version the Onyx testnet runs)
+        run: |
+          curl -fsSL -o gno https://github.com/gnolang/gno/releases/download/v1.8.0/gno_linux_amd64
+          chmod +x gno && sudo mv gno /usr/local/bin/gno
+          gno version
+      - name: Fetch dependencies from the Onyx testnet
+        run: |
+          for d in gno/p/flag gno/r/*; do
+            (cd "$d" && gno mod download -remote-overrides gno.land=https://rpc.onyx.testnets.gno.land:443)
+          done
+      - name: Lint
+        run: gno lint ./gno/...
+      - name: Test
+        run: gno test -v ./gno/...

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <defs>
+    <pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="3" stroke="#b48a4a" stroke-width="0.5" stroke-opacity="0.35" />
+    </pattern>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="#b48a4a" />
+  <circle cx="60" cy="60" r="55" fill="#1c1612" />
+  <g fill="#b48a4a"><circle cx="112.00" cy="60.00" r="1.4" /><circle cx="111.21" cy="69.03" r="1.4" /><circle cx="108.86" cy="77.79" r="1.4" /><circle cx="105.03" cy="86.00" r="1.4" /><circle cx="99.83" cy="93.42" r="1.4" /><circle cx="93.42" cy="99.83" r="1.4" /><circle cx="86.00" cy="105.03" r="1.4" /><circle cx="77.79" cy="108.86" r="1.4" /><circle cx="69.03" cy="111.21" r="1.4" /><circle cx="60.00" cy="112.00" r="1.4" /><circle cx="50.97" cy="111.21" r="1.4" /><circle cx="42.21" cy="108.86" r="1.4" /><circle cx="34.00" cy="105.03" r="1.4" /><circle cx="26.58" cy="99.83" r="1.4" /><circle cx="20.17" cy="93.42" r="1.4" /><circle cx="14.97" cy="86.00" r="1.4" /><circle cx="11.14" cy="77.79" r="1.4" /><circle cx="8.79" cy="69.03" r="1.4" /><circle cx="8.00" cy="60.00" r="1.4" /><circle cx="8.79" cy="50.97" r="1.4" /><circle cx="11.14" cy="42.21" r="1.4" /><circle cx="14.97" cy="34.00" r="1.4" /><circle cx="20.17" cy="26.58" r="1.4" /><circle cx="26.58" cy="20.17" r="1.4" /><circle cx="34.00" cy="14.97" r="1.4" /><circle cx="42.21" cy="11.14" r="1.4" /><circle cx="50.97" cy="8.79" r="1.4" /><circle cx="60.00" cy="8.00" r="1.4" /><circle cx="69.03" cy="8.79" r="1.4" /><circle cx="77.79" cy="11.14" r="1.4" /><circle cx="86.00" cy="14.97" r="1.4" /><circle cx="93.42" cy="20.17" r="1.4" /><circle cx="99.83" cy="26.58" r="1.4" /><circle cx="105.03" cy="34.00" r="1.4" /><circle cx="108.86" cy="42.21" r="1.4" /><circle cx="111.21" cy="50.97" r="1.4" /></g>
+  <circle cx="60" cy="60" r="47" fill="url(#h)" stroke="#b48a4a" stroke-width="1.5" />
+  <circle cx="60" cy="60" r="43" fill="none" stroke="#b48a4a" stroke-width="0.8" />
+  
+  <g transform="translate(60 60) scale(0.95)" fill="none" stroke="#dcb878" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" color="#dcb878">
+    
+    <path d="M-26 -20h52v40h-52z" />
+    <path d="M-26 -20l-6 -6M26 -20l6 -6M-26 20l-6 6M26 20l6 6" />
+    <path d="M-18 -8h36M-18 2h28M-18 12h20" stroke-width="1.6" />
+    <path d="M14 30L36 -2l4 3L18 33z" fill="currentColor" />
+  </g>
+  
+</svg>

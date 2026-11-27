@@ -42,7 +42,7 @@ call() {
 	local args=()
 	for a in "$@"; do args+=(-args "$a"); done
 	run_tx call "$pkg.$fn" maketx call -pkgpath "$pkg" -func "$fn" ${args[@]+"${args[@]}"} \
-		${SEND:+-send "$SEND"} -gas-fee "${GAS_FEE:-1000000ugnot}" -gas-wanted "${GAS_WANTED:-50000000}" \
+		${SEND:+-send "$SEND"} -gas-fee "${GAS_FEE:-40000ugnot}" -gas-wanted "${GAS_WANTED:-30000000}" \
 		-max-deposit "${MAX_DEPOSIT:-20000000ugnot}" $(common_flags) "$key"
 }
 
@@ -56,7 +56,7 @@ addpkg() {
 	local try
 	for try in 1 2; do
 		run_tx addpkg "$pkg" maketx addpkg -pkgdir "$dir" -pkgpath "$pkg" \
-			-gas-fee "${GAS_FEE:-10000000ugnot}" -gas-wanted "${GAS_WANTED:-200000000}" \
+			-gas-fee "${GAS_FEE:-200000ugnot}" -gas-wanted "${GAS_WANTED:-150000000}" \
 			-max-deposit "${MAX_DEPOSIT:-100000000ugnot}" $(common_flags) "$key" && break
 		[ "$try" = 2 ] && return 1
 		sleep 5
@@ -83,6 +83,6 @@ wait_live() {
 
 # send <key> <to> <amount>: bank transfer.
 send() {
-	run_tx send "$2" maketx send -to "$2" -send "$3" -gas-fee 100000ugnot -gas-wanted 200000 \
+	run_tx send "$2" maketx send -to "$2" -send "$3" -gas-fee 10000ugnot -gas-wanted 200000 \
 		$(common_flags) "$1"
 }

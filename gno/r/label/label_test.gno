@@ -15,7 +15,8 @@ const (
 func TestChalkShowsInRegister(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(ash))
 	Chalk(cross(cur), "the 1811 smells of apricot")
-	uassert.True(t, strings.Contains(Render(""), "the 1811 smells of apricot"))
+	uassert.True(t, strings.Contains(Render(string(ash)), "the 1811 smells of apricot"))
+	uassert.False(t, strings.Contains(Render(""), "apricot"), "the front page must not spoil guests' notes")
 }
 
 func TestChalkLimits(cur realm, t *testing.T) {
@@ -41,4 +42,8 @@ func TestRealSealIsNotAForgery(cur realm, t *testing.T) {
 	Seal(cross(cur), briar)
 	testing.SetRealm(testing.NewUserRealm(briar))
 	uassert.AbortsContains(t, cur, "real seal", func() { Inspect(cross(cur)) })
+}
+
+func TestRenderRejectsBadPaths(t *testing.T) {
+	uassert.True(t, strings.Contains(Render("`](javascript:x)"), "No such guest"))
 }

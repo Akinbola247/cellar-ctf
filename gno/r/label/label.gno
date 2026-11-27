@@ -12,30 +12,32 @@ import (
 
 const (
 	maxNote  = 280 // characters per note
-	maxNotes = 40  // the register keeps the latest notes only
+	maxNotes = 10  // the register keeps each guest's latest notes only
 )
 
 var (
 	master = address("g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf")
 	sealed = avl.NewTree() // taster address -> block height of the seal
-	notes  []note
+	notes  = avl.NewTree() // author address -> []note
 )
 
 type note struct {
-	author address
 	text   string
 	height int64
 }
 
-// Chalk writes a note on the register.
+// Chalk writes a note on the register, on the caller's own page.
 func Chalk(cur realm, text string) {
 	if text == "" || len(text) > maxNote {
 		panic("label: a note is 1 to " + strconv.Itoa(maxNote) + " characters")
 	}
-	notes = append(notes, note{author: cur.Previous().Address(), text: text, height: runtime.ChainHeight()})
-	if len(notes) > maxNotes {
-		notes = notes[len(notes)-maxNotes:]
+	author := cur.Previous().Address().String()
+	list := notesOf(author)
+	list = append(list, note{text: text, height: runtime.ChainHeight()})
+	if len(list) > maxNotes {
+		list = list[len(list)-maxNotes:]
 	}
+	notes.Set(author, list)
 }
 
 // Seal marks taster as trusted. Only the cellar master seals.
@@ -46,15 +48,15 @@ func Seal(cur realm, taster address) {
 	sealed.Set(taster.String(), runtime.ChainHeight())
 }
 
-// Inspect asks the master to read the register aloud. If she reads a seal
-// in your name that she never granted, the flag is yours.
+// Inspect asks the master to read your page of the register aloud. If she
+// reads a seal in your name that she never granted, the flag is yours.
 func Inspect(cur realm) {
 	player := flag.MustPlayer(cur.Previous())
 	if sealed.Has(player.String()) {
 		panic("label: you hold a real seal; there is nothing to forge")
 	}
-	if !strings.Contains(Render(""), "\n"+sealLine(player)+"\n") {
-		panic("label: the master reads the register and finds no seal for you")
+	if !strings.Contains(Render(player.String()), "\n"+sealLine(player)+"\n") {
+		panic("label: the master reads your page and finds no seal for you")
 	}
 	captures.Record(player)
 }
@@ -63,8 +65,16 @@ func sealLine(taster address) string {
 	return "> **Sealed by the cellar master:** " + taster.String()
 }
 
-// Render prints the register.
-func Render(_ string) string {
+func notesOf(author string) []note {
+	if v := notes.Get(author); v != nil {
+		return v.([]note)
+	}
+	return nil
+}
+
+// Render prints the register. The front page lists the seals; a guest's
+// chalk marks are on their own page, at :<address>.
+func Render(path string) string {
 	var b strings.Builder
 	b.WriteString(flag.Card(info, captures))
 	b.WriteString("\n## Seals\n\n")
@@ -75,11 +85,25 @@ func Render(_ string) string {
 		b.WriteString(sealLine(address(addr)) + "\n\n")
 		return false
 	})
-	b.WriteString("\n## Chalk marks\n\n")
-	for i := len(notes) - 1; i >= 0; i-- {
-		n := notes[i]
-		b.WriteString("- **" + n.author.String() + "** (block " + strconv.FormatInt(n.height, 10) + "): " + n.text + "\n")
+
+	if path == "" {
+		b.WriteString("\n## Chalk marks\n\n" + strconv.Itoa(notes.Size()) +
+			" guests have chalked the register. Each guest's marks are on their own page: `:<address>`.\n")
+		b.WriteString("\n## Captured by\n\n" + flag.Captures(captures, 5))
+		return b.String()
 	}
-	b.WriteString("\n## Captured by\n\n" + flag.Captures(captures, 5))
+
+	if !address(path).IsValid() {
+		b.WriteString("\n*No such guest.*\n")
+		return b.String()
+	}
+	b.WriteString("\n## Chalk marks by `" + path + "`\n\n")
+	list := notesOf(path)
+	if len(list) == 0 {
+		b.WriteString("*No marks.*\n")
+	}
+	for _, n := range list {
+		b.WriteString("- (block " + strconv.FormatInt(n.height, 10) + ") " + n.text + "\n")
+	}
 	return b.String()
 }
