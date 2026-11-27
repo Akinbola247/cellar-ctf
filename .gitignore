@@ -1,0 +1,13 @@
+# Reference solutions stay private. Only their hashes are published.
+solutions/
+# Local tooling and secrets
+.secrets/
+.gnohome/
+*.mnemonic
+node_modules/
+web/dist/
+web/.vite/
+.DS_Store
+demo/*.webm.tmp
+playwright-report/
+test-results/
