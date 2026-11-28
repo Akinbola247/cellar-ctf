@@ -1,53 +1,67 @@
-import { useEffect, useState } from "react";
 import { CHAIN_ID, REPO_URL, isLocal } from "./config";
 import { hasAdena } from "./lib/adena";
 import { shortAddr } from "./lib/hall";
+import { Link, useRoute, useTitle } from "./lib/router";
 import { useWallet } from "./lib/wallet";
 import { Hatching, Mark } from "./components/Art";
-import { Lobby } from "./pages/Lobby";
+import { Landing } from "./pages/Landing";
+import { ChallengesPage } from "./pages/Challenges";
 import { ChallengePage } from "./pages/Challenge";
-import { BoardPage, PlayerPage } from "./pages/Player";
-import { AuthorPage, GuidePage } from "./pages/Guides";
+import { LeaderboardPage } from "./pages/Leaderboard";
+import { PlayerPage } from "./pages/Player";
+import { SolvesPage } from "./pages/Solves";
+import { AuthorPage, LearnPage } from "./pages/Guides";
 
-function useRoute(): string[] {
-  const read = () => window.location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  const [route, setRoute] = useState(read);
-  useEffect(() => {
-    const on = () => {
-      setRoute(read());
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener("hashchange", on);
-    return () => window.removeEventListener("hashchange", on);
-  }, []);
-  return route;
-}
+const NAV: [string, string][] = [
+  ["/challenges", "Challenges"],
+  ["/leaderboard", "Leaderboard"],
+  ["/solves", "Solves"],
+  ["/learn", "Learn"],
+  ["/author", "Author"],
+];
 
 function Page({ route }: { route: string[] }) {
   const [head, arg] = route;
   switch (head) {
-    case "c":
-      return <ChallengePage slug={arg} />;
-    case "p":
-      return <PlayerPage who={arg} />;
-    case "board":
-      return <BoardPage />;
-    case "guide":
-      return <GuidePage />;
+    case undefined:
+      return <Landing />;
+    case "challenges":
+      return arg ? <ChallengePage slug={arg} /> : <ChallengesPage />;
+    case "players":
+      return arg ? <PlayerPage who={arg} /> : <LeaderboardPage />;
+    case "leaderboard":
+      return <LeaderboardPage />;
+    case "solves":
+      return <SolvesPage />;
+    case "learn":
+      return <LearnPage />;
     case "author":
       return <AuthorPage />;
     default:
-      return <Lobby />;
+      return <NotFound />;
   }
+}
+
+function NotFound() {
+  useTitle("Nothing on this shelf");
+  return (
+    <section className="panel parchment prose center">
+      <h1>Nothing on this shelf</h1>
+      <p>This corner of the cellar is empty.</p>
+      <Link className="btn" to="/">
+        Back to the hall
+      </Link>
+    </section>
+  );
 }
 
 function WalletButton() {
   const { address, connecting, error, connectWallet } = useWallet();
   if (address)
     return (
-      <a className="wallet connected" href={`#/p/${address}`}>
+      <Link className="wallet connected" to={`/players/${address}`} title="Your profile">
         {shortAddr(address)}
-      </a>
+      </Link>
     );
   return (
     <span className="wallet-wrap">
@@ -61,18 +75,21 @@ function WalletButton() {
 
 export function App() {
   const route = useRoute();
+  const section = `/${route[0] ?? ""}`;
   return (
     <>
       <Hatching />
       <header className="topbar">
-        <a href="#/" className="brand">
+        <Link to="/" className="brand" aria-label="Cellar home">
           <Mark size={38} />
           <span className="wordmark">Cellar</span>
-        </a>
-        <nav>
-          <a href="#/">Lobby</a>
-          <a href="#/guide">How to play</a>
-          <a href="#/author">Author</a>
+        </Link>
+        <nav aria-label="Main">
+          {NAV.map(([to, label]) => (
+            <Link key={to} to={to} aria-current={section === to || (to === "/leaderboard" && section === "/players") ? "page" : undefined}>
+              {label}
+            </Link>
+          ))}
         </nav>
         <WalletButton />
       </header>
@@ -82,8 +99,15 @@ export function App() {
       </main>
       <footer>
         <Mark size={22} />
+        <nav aria-label="Footer">
+          {NAV.map(([to, label]) => (
+            <Link key={to} to={to}>
+              {label}
+            </Link>
+          ))}
+        </nav>
         <span>
-          Cellar runs on the gno.land {CHAIN_ID} testnet. Code: <a href={REPO_URL}>{REPO_URL.replace("https://", "")}</a>
+          Runs on the gno.land {CHAIN_ID} testnet · <a href={REPO_URL}>source</a>
         </span>
       </footer>
     </>

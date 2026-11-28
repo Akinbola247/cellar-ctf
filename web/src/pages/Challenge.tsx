@@ -3,6 +3,7 @@ import { HALL_PATH, gnowebLink } from "../config";
 import * as hall from "../lib/hall";
 import * as rpc from "../lib/rpc";
 import * as adena from "../lib/adena";
+import { useTitle } from "../lib/router";
 import { useAsync } from "../lib/useAsync";
 import { useTx, useWallet } from "../lib/wallet";
 import { companions, type CallSpec, type Companion } from "../content/challenges";
@@ -17,6 +18,7 @@ export function ChallengePage({ slug }: { slug: string }) {
   const ch = list.data?.find((c) => c.slug === slug);
   const companion = companions[slug];
   const [draft, setDraft] = useState("");
+  useTitle(ch?.title ?? "Challenge");
 
   if (list.error) return <p className="error">The hall did not answer: {list.error}</p>;
   if (!list.data) return <p className="muted">Fetching the challenge…</p>;

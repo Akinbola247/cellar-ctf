@@ -1,0 +1,24 @@
+# SHA-256 of the private reference solutions (solutions/, not published).
+# Run from solutions/: shasum -a 256 -c ../SOLUTIONS.sha256
+
+83e62bd41f16c6b6e7e27a7454f79181f6018a620dd305902dd627232e4835c8  ./proofs/filetests/z1_label_filetest.gno
+9be36f6883d7fd5752cbf03f0a57bd811886983efae49195530361bf98e9c317  ./proofs/filetests/z2_cask_filetest.gno
+05f9ee6834e7aed1fb4f865c3da653daf23e4e72f5e2718f64830624f6c4fd67  ./proofs/filetests/z3_flight_filetest.gno
+b357c75936a99dfa80adc8edb318bb45f1976576a355b347f885b7def0afb3f0  ./proofs/filetests/z4_stair_filetest.gno
+7305d9ef8185bfdb28ae7eec9686d68e4f7f3796b69c66346fef967abdc2a2a8  ./proofs/filetests/z5_rack_filetest.gno
+91ce0a99dc8bb797ac47202ade40fae13c0071f9d43ac3561ccfc0fece56112f  ./proofs/filetests/z6_vintage_filetest.gno
+b0a9f72d64f1db19a1fc818661b94e10fb53f0909bb928a0974d1551bf63b8a5  ./proofs/filetests/z7_till_filetest.gno
+cbdf95321f9d7db68c1a497f630b1723a3d2e2d147b65c20382c767cef94b029  ./proofs/filetests/z8_livery_filetest.gno
+b0b412dab121784a4226178b868d783e9078f799fe9f2c2534b27c9250384de1  ./proofs/filetests/z9_corkscrew_filetest.gno
+2ce615f804404f33d4d4b5af0f6abfa83ac3d64a4920a74f6f3b868cda71a78d  ./proofs/gnomod.toml
+aa62dfb18ba57d4c0a790d9b8d92ad99033f64f4b8eb22ca6b8ba3fffe19a7e2  ./proofs/proofs.gno
+bb5f5cb1705cb3461fb0069cdaab28747aab5a3c15a5163ce4306dd20590f5bd  ./realms/livery/gnomod.toml
+79bcd9535e6dde9ec159a9b0c304290b6a6ddaff545a00a63ee039b7a0966e15  ./realms/livery/liverysol.gno
+753ebeb4b43a79b1e4f8855dc8128199940a05a3d98a918cac40f0561fce5abc  ./realms/rack/gnomod.toml
+2215677f2d08a14a8724a1e85ae55dec1b5b99859edc89b42c99bbf689a6fb31  ./realms/rack/racksol.gno
+17cc5e36d4012b63423a57a45b07a64a759c1738eace3e35145c358ef3095f93  ./realms/stair/gnomod.toml
+5cdcb38f1f3e15ef07da3ccefc26591aa7ec623d7f4d90b6ad024d86411f6dfd  ./realms/stair/stairsol.gno
+c16cd8d6c1269d2f88e4f030ba6cc1dcd9e70ecce7f586b88763d8326c86555d  ./realms/till/gnomod.toml
+02284fe9c16e9e547636c87f6652068557211f9be9f78791403e49dff789c6d9  ./realms/till/tillsol.gno
+b8f49a58c96f4d3c24765b432c1358d9b0f238fe80fd8152e1ce77f389c7640c  ./realms/vintage/gnomod.toml
+082d66dcfd912e0ff146dc7ff167dabe4f07abd59f32c1798cec4a5318caa25e  ./realms/vintage/vintagesol.gno

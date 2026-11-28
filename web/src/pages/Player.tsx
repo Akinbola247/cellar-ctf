@@ -1,7 +1,7 @@
 import { HALL_PATH, gnoscanAccount, gnowebLink } from "../config";
 import * as hall from "../lib/hall";
+import { Link, useTitle } from "../lib/router";
 import { useAsync } from "../lib/useAsync";
-import { Board } from "../components/Standings";
 
 const art = (uri: string) => `${import.meta.env.BASE_URL}badges/${uri.split("/").pop()}`;
 
@@ -16,6 +16,7 @@ export function PlayerPage({ who }: { who: string }) {
   const p = useAsync(() => hall.profile(who), [who], 30000);
   const ch = useAsync(hall.challenges, []);
   const titles = Object.fromEntries((ch.data ?? []).map((c) => [c.slug, c.title]));
+  useTitle(p.data?.name ?? "Player");
 
   if (p.error) return <p className="error">{p.error === "unknown player" ? "Nobody by that name has been to the cellar." : p.error}</p>;
   if (!p.data) return <p className="muted">Looking through the guest book…</p>;
@@ -66,23 +67,12 @@ export function PlayerPage({ who }: { who: string }) {
           {d.solves.map((s) => (
             <li key={s.slug}>
               <span className="feed-block">#{s.height}</span>
-              <a href={`#/c/${s.slug}`}>{titles[s.slug] ?? s.slug}</a> · season {s.season} · {s.points} pts
+              <Link to={`/challenges/${s.slug}`}>{titles[s.slug] ?? s.slug}</Link> · season {s.season} · {s.points} pts
               {s.firstBlood && <span className="blood">first blood</span>}
             </li>
           ))}
         </ul>
       </section>
     </article>
-  );
-}
-
-export function BoardPage() {
-  const b = useAsync(() => hall.board(), [], 30000);
-  return (
-    <section className="panel parchment">
-      <h1>All-time board</h1>
-      {b.error && <p className="error">{b.error}</p>}
-      <Board rows={b.data ?? []} limit={500} />
-    </section>
   );
 }

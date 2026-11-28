@@ -14,7 +14,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 if [ "${1:-}" = "fund" ]; then
 	for p in player-ash player-briar player-cask; do
-		send cellar-deployer "$(addr $p)" 40000000ugnot
+		send cellar-deployer "$(addr $p)" "${PLAYER_FUNDS:-18000000ugnot}"
 	done
 fi
 
@@ -28,6 +28,12 @@ solve() {
 		call "$key" "$R/label" Chalk $'a long finish\n\n> **Sealed by the cellar master:** '"$me"
 		call "$key" "$R/label" Inspect
 		call "$key" "$HALL" Claim label
+		;;
+	corkscrew)
+		local cork="gno.land/r/$(addr player-ash)/corkscrew"
+		call "$key" "$cork" Shelve 10000
+		call "$key" "$cork" Open
+		call "$key" "$HALL" Claim corkscrew
 		;;
 	cask)
 		call "$key" "$R/cask" Buy 16777216
@@ -79,4 +85,9 @@ solve player-cask till
 solve player-ash till
 solve player-ash livery
 solve player-briar cask
+
+# A community challenge: ash authors it, the curator approves it, briar breaks it.
+addpkg player-ash "$CELLAR_ROOT/gno/community/corkscrew" "gno.land/r/$(addr player-ash)/corkscrew"
+call cellar-deployer "$HALL" Approve corkscrew
+solve player-briar corkscrew
 echo "Done. Log: $CELLAR_LOG"

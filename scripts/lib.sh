@@ -83,6 +83,6 @@ wait_live() {
 
 # send <key> <to> <amount>: bank transfer.
 send() {
-	run_tx send "$2" maketx send -to "$2" -send "$3" -gas-fee 10000ugnot -gas-wanted 200000 \
+	run_tx send "$2" maketx send -to "$2" -send "$3" -gas-fee 10000ugnot -gas-wanted 2000000 \
 		$(common_flags) "$1"
 }
