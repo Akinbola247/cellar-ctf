@@ -175,11 +175,14 @@ function Workbench({ slug, companion, onDraft }: { slug: string; companion: Comp
     const who = address ?? (await connectWallet());
     if (!who) return;
     const path = `gno.land/r/${who}/${name}`;
+    // The chain requires the package clause to match the last path element,
+    // and the realm name carries a suffix so each deploy gets a fresh path.
+    const body = code.replace(/^package\s+[a-z][a-z0-9_]*/m, `package ${name}`);
     const files = [
-      { name: `${pkgName}.gno`, body: code },
+      { name: `${name}.gno`, body },
       { name: "gnomod.toml", body: `module = "${path}"\ngno = "0.9"\n` },
     ];
-    const res = await deploy.run("Deploy", () => adena.addPackage(who, path, pkgName, files));
+    const res = await deploy.run("Deploy", () => adena.addPackage(who, path, name, files));
     if (res) await waitLive(path);
   }
 

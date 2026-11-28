@@ -1,5 +1,6 @@
 // Signing through the Adena browser wallet (window.adena).
 import { CHAIN_ID, RPC_URL } from "../config";
+import { txHeight } from "./rpc";
 
 interface AdenaResponse<T = unknown> {
   status: "success" | "failure";
@@ -61,7 +62,14 @@ export interface TxResult {
 async function submit(messages: Msg[], gasWanted: number): Promise<TxResult> {
   const res = await wallet().DoContract({ messages, gasWanted, gasFee: Math.ceil(gasWanted / 1000) });
   if (res.status !== "success") throw new WalletError(res.message || res.type);
-  return res.data;
+  // Adena answers with a hex hash and no height; the chain's tools use base64.
+  const hash = /^[0-9a-f]{64}$/i.test(res.data.hash) ? hexToBase64(res.data.hash) : res.data.hash;
+  const height = res.data.height || (await txHeight(hash).catch(() => ""));
+  return { hash, height };
+}
+
+function hexToBase64(hex: string): string {
+  return btoa(String.fromCharCode(...(hex.match(/../g) ?? []).map((b) => parseInt(b, 16))));
 }
 
 /** call sends a MsgCall to a crossing function. */
@@ -79,6 +87,8 @@ export interface SourceFile {
 
 /** addPackage deploys a package (MsgAddPackage). */
 export function addPackage(creator: string, pkgPath: string, name: string, files: SourceFile[]): Promise<TxResult> {
+  // The chain rejects a package whose files are not sorted by name.
+  files = [...files].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   return submit(
     [{ type: "/vm.m_addpkg", value: { creator, send: "", max_deposit: "", package: { name, path: pkgPath, files } } }],
     100_000_000,

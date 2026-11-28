@@ -61,3 +61,19 @@ export async function balance(addr: string): Promise<number> {
   const m = out.match(/(\d+)ugnot/);
   return m ? Number(m[1]) : 0;
 }
+
+/** txHeight returns the block height of a transaction (base64 hash), waiting
+ * a few blocks for it to be committed and indexed. */
+export async function txHeight(hash: string): Promise<string> {
+  for (let i = 0; i < 15; i++) {
+    const res = await fetch(RPC_URL.replace(/:443$/, ""), {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tx", params: { hash } }),
+    });
+    const body = await res.json();
+    if (body.result?.height) return String(body.result.height);
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  return "";
+}

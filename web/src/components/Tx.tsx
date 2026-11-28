@@ -20,7 +20,7 @@ export function TxStatus({ state }: { state: TxState }) {
     );
   return (
     <p className="tx tx-done" role="status">
-      <strong>{state.label}</strong> landed at block {state.result.height}.{" "}
+      <strong>{state.label}</strong> landed{state.result.height ? ` at block ${state.result.height}` : ""}.{" "}
       <a href={gnoscanTx(state.result.hash)} target="_blank" rel="noreferrer">
         View on GnoScan
       </a>
