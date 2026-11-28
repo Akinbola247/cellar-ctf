@@ -51,6 +51,7 @@ export const companions: Record<string, Companion> = {
       { func: "Chalk", args: [{ name: "text", placeholder: "A note for the register", multiline: true }] },
       { func: "Inspect", args: [] },
     ],
+    template: skeleton("label", "labelsol"),
     study: [
       `Render and gnoweb: how a realm's Render output becomes a page (${DOCS}/realms).`,
       "Markdown is a document format: think about what it means for untrusted text to be part of a document.",

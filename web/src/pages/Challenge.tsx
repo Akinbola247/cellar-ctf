@@ -49,7 +49,7 @@ export function ChallengePage({ slug }: { slug: string }) {
       <div className="challenge-grid">
         <div className="col-main">
           <SourceViewer path={ch.path} />
-          {companion?.mode === "realm" && companion.template && (
+          {companion?.template && (
             <Workbench slug={slug} companion={companion} onDraft={setDraft} />
           )}
         </div>
@@ -196,7 +196,9 @@ function Workbench({ slug, companion, onDraft }: { slug: string; companion: Comp
     <section className="panel ink workbench">
       <h2>Your realm</h2>
       <p className="small">
-        This challenge needs code of your own on chain. Write a realm, deploy it under your address, then call its <code>Solve</code>.
+        {companion.mode === "realm"
+          ? "This challenge needs code of your own on chain. Write a realm, deploy it under your address, then call its Solve."
+          : "You can also play this one from code: write a realm, deploy it under your address, then call its Solve."}{" "}
         Deployed packages are permanent, so each deploy needs a fresh name.
       </p>
       <div className="code-frame">
