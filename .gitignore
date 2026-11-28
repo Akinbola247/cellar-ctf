@@ -11,3 +11,4 @@ web/.vite/
 demo/*.webm.tmp
 playwright-report/
 test-results/
+demo/*.webm

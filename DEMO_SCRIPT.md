@@ -5,7 +5,7 @@ terminal ready. Times are targets, not limits.
 
 ## 0:00 Hook (15 s)
 
-Open https://akinbola247.github.io/cellar-ctf/.
+Open https://akinbola247.github.io/cellar-ctf/ (landing page).
 
 > "Cellar is a capture-the-flag wargame for Gno. Every challenge is a live
 > realm on the Onyx testnet with a flaw left in on purpose. Each flaw is one
@@ -26,7 +26,7 @@ Click a player, then a challenge page.
 
 ## 0:35 A wallet challenge (45 s)
 
-Back on the site, open **The Forged Label**. Connect Adena.
+On the site, open **Challenges**, then **The Forged Label** (`/challenges/label`). Connect Adena.
 
 > "The source viewer reads the realm straight from the chain."
 
@@ -53,7 +53,7 @@ terminal equivalent.
 
 ## 2:00 Verified claims and badges (30 s)
 
-Open a player profile (for example `ash`).
+Open **Leaderboard**, then a player profile (for example `ash`, `/players/g1zkzj…hzd2`). Then **Solves** for the live feed.
 
 > "Claims are pull: the hall asks the challenge whether this player
 > captured it, and never takes their word. Points decay as more people

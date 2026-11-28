@@ -35,7 +35,7 @@ https://github.com/Akinbola247/cellar-ctf
 
 ## Demo video
 
-*(you)* Upload `demo/cellar-walkthrough.webm` (recorded automatically from the live site) or a narrated recording following `DEMO_SCRIPT.md`, then paste the link here.
+*(you)* Upload `demo/cellar-walkthrough.mp4` (2:42, captioned, recorded automatically from the live site; also in the repository) to YouTube or similar and paste the link here. `DEMO_SCRIPT.md` has a narration script if you prefer to record your own with a wallet on screen.
 
 ## Track / category
 

@@ -9,6 +9,7 @@ Cellar is eight live realms on the gno.land **Onyx testnet** (`onyx-1`), each wi
 The hall is also a library. Anyone can write a challenge by importing `gno.land/p/<ns>/cellar/flag` and enlisting it; the curator reviews it and it joins the board. A community challenge written from a second account is already listed.
 
 - **Play:** https://akinbola247.github.io/cellar-ctf/
+- **Demo video:** [`demo/cellar-walkthrough.mp4`](demo/cellar-walkthrough.mp4) (2:42, recorded from the live site)
 - **The hall on gnoweb:** https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/hall
 - **Realm path:** `gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/hall`
 - **Package path:** `gno.land/p/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/flag`
@@ -19,6 +20,7 @@ Built with gno **v1.8.0**, the release Onyx runs (`v1.8.0-rc.1`, same commit `fc
 
 - [How to play](#how-to-play)
 - [The challenges](#the-challenges)
+- [The site](#the-site)
 - [Architecture](#architecture)
 - [Packages and realms](#packages-and-realms)
 - [Scoring](#scoring)
@@ -36,7 +38,7 @@ Built with gno **v1.8.0**, the release Onyx runs (`v1.8.0-rc.1`, same commit `fc
 1. Install [Adena](https://adena.app) and create an account.
 2. Get testnet GNOT at [faucet.gno.land](https://faucet.gno.land) (choose **Onyx**). A first claim locks about 0.7 GNOT of refundable storage deposit; a solution realm a little more.
 3. Open [the site](https://akinbola247.github.io/cellar-ctf/) and press **Connect**. Cellar asks Adena to switch to `onyx-1`.
-4. Open **The Forged Label**. Read the realm's source in the viewer (it is fetched from the chain), call its functions from the forms, and press **Claim in the hall** once the page says *Captured*.
+4. Open [**The Forged Label**](https://akinbola247.github.io/cellar-ctf/challenges/label/). Read the realm's source in the viewer (it is fetched from the chain), call its functions from the forms, and press **Claim in the hall** once the page says *Captured*.
 
 Every action on the site also shows the equivalent `gnokey` command, and gnoweb is a complete client: the hall's `Render` has the lobby, challenge pages, player pages, the all-time board, seasons and the community cellar.
 
@@ -77,6 +79,23 @@ Three challenges are played with plain calls. The other five need code of your o
 | + | [The Corkscrew](https://onyx.testnets.gno.land/r/g1zkzjmyveh7euq83h5zhnhj6mg0d7kr35nphzd2/corkscrew) (community) | Easy | `avl.Tree` key order | wallet |
 
 Each flaw is one the Gno documentation itself warns about (see the [security guide](https://docs.gno.land/resources/gno-security-guide) and the [interrealm spec](https://docs.gno.land/resources/gno-interrealm-v2)). Every challenge ships tests showing that the obvious approach fails, and each one was solved end to end on the testnet by the test accounts.
+
+## The site
+
+A multipage static site on GitHub Pages, in the same woodcut-and-parchment identity as the badges and logo. Every route is a real HTML file (prerendered at build time with its own title and description), so deep links and refreshes work; unknown paths fall back to `404.html`, which boots the same app.
+
+| Route | Page |
+|---|---|
+| [`/`](https://akinbola247.github.io/cellar-ctf/) | landing: what Cellar is, the current season, the first challenges, standings and last solves |
+| [`/challenges`](https://akinbola247.github.io/cellar-ctf/challenges/) | every challenge by grade, plus the community cellar |
+| [`/challenges/<slug>`](https://akinbola247.github.io/cellar-ctf/challenges/livery/) | one challenge: brief, source as deployed, call forms, solution-realm editor with deploy and Solve, capture status, claim, Barkeep |
+| [`/leaderboard`](https://akinbola247.github.io/cellar-ctf/leaderboard/) | season and all-time standings, season history |
+| [`/players/<address>`](https://akinbola247.github.io/cellar-ctf/players/g1zkzjmyveh7euq83h5zhnhj6mg0d7kr35nphzd2/) | profile: points, flags, GRC721 badges |
+| [`/solves`](https://akinbola247.github.io/cellar-ctf/solves/) | live feed of claims |
+| [`/learn`](https://akinbola247.github.io/cellar-ctf/learn/) | Adena setup, faucet, both kinds of challenge, terminal play, scoring, badges and seasons |
+| [`/author`](https://akinbola247.github.io/cellar-ctf/author/) | writing a community challenge with the flag package |
+
+Append `?rpc=http://127.0.0.1:26657&chain=dev&web=http://127.0.0.1:8888` to point the site at a local gnodev. Build: `cd web && npm ci && npm run build` (art, typecheck, bundle, prerender); publish: `scripts/publish-site.sh`.
 
 ## Architecture
 
@@ -213,7 +232,34 @@ Dependencies are fetched from Onyx itself, so tests run against the exact librar
 
 All on `onyx-1`. Deployer: `g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf`. Transaction hashes are base64 as gnokey prints them; full log in [`deployments/onyx-1.log`](deployments/onyx-1.log).
 
-DEPLOYMENTS_TABLE
+| Package | Height | Tx hash |
+|---|---:|---|
+| [`gno.land/p/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/flag`](https://onyx.testnets.gno.land/p/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/flag) | 1457699 | `cnKGlk/kXJIpxmjkQ8dwa1xzB06kFYNr9HzSwzSoF4s=` |
+| [`gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/hall`](https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/hall) | 1457709 | `PrU7ypC2KIKRkSL2ohI1IUFlYqM9xhFoU/Z90hEhl58=` |
+| [`gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/label`](https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/label) | 1457720 | `BCkUF1nPyhZ7wJAaWn5HRfBIeSiMuRelhCx7zYOpSBo=` |
+| [`gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/cask`](https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/cask) | 1457730 | `N0Yajd1LLX3r1N2SbDndUVdDaxQca94FB0gVaQga7uA=` |
+| [`gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/flight`](https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/flight) | 1457740 | `KL9IImwMcBZDthWpAeC4wNMLOdyn7Lwx7ZM4G6oSRcM=` |
+| [`gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/stair`](https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/stair) | 1457753 | `wNQMl/z7l+fFkRhvo+8pHZysPktwt5/wqaT9qD0npnw=` |
+| [`gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/rack`](https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/rack) | 1457763 | `uSgtW41tLUcW9ZMVumZRlH6Lvf16bwHCJ559aU1X4ts=` |
+| [`gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/vintage`](https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/vintage) | 1457773 | `aTUzGFKu4XbrtA8jlahOJP6bQ32+k8mF1uLdDEflP1U=` |
+| [`gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/till`](https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/till) | 1457783 | `WS5eVWRtqfmcrFfEa707MIqW0UO2GwC9wS4gZtsxCKQ=` |
+| [`gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/livery`](https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/livery) | 1457793 | `veEFZH5J7ikpBbU6XRzdAx7LTA09h5F9AGdG2eXiYb8=` |
+| [`gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/steward`](https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/steward) | 1457804 | `TCg3EGbsAkjJC/Z5OPFtsgZnOG1xEuYeiqHLrd9x1GY=` |
+| [`gno.land/r/g1zkzjmyveh7euq83h5zhnhj6mg0d7kr35nphzd2/corkscrew`](https://onyx.testnets.gno.land/r/g1zkzjmyveh7euq83h5zhnhj6mg0d7kr35nphzd2/corkscrew) | 1457979 | `4MnL0+Agkyy+nfPVEC3OPdUIwMOoYt2aFoJ0ONruvgo=` |
+
+Solution realms deployed by the test players during the play-through (their code is the private reference solutions, so only the paths are listed):
+
+- `gno.land/r/g1zkzjmyveh7euq83h5zhnhj6mg0d7kr35nphzd2/stairsol` (height 1457853)
+- `gno.land/r/g1rh0vd3xzwjpcqehrf0tpjlqeq35079wf4zklar/stairsol` (height 1457868)
+- `gno.land/r/g19cyxvfmzdnxlf4ul6328wqq4hy3ssqmqcgul0k/stairsol` (height 1457880)
+- `gno.land/r/g19cyxvfmzdnxlf4ul6328wqq4hy3ssqmqcgul0k/racksol` (height 1457895)
+- `gno.land/r/g1zkzjmyveh7euq83h5zhnhj6mg0d7kr35nphzd2/racksol` (height 1457908)
+- `gno.land/r/g1zkzjmyveh7euq83h5zhnhj6mg0d7kr35nphzd2/vintagesol` (height 1457921)
+- `gno.land/r/g1rh0vd3xzwjpcqehrf0tpjlqeq35079wf4zklar/tillsol` (height 1457934)
+- `gno.land/r/g1zkzjmyveh7euq83h5zhnhj6mg0d7kr35nphzd2/tillsol` (height 1457949)
+- `gno.land/r/g1zkzjmyveh7euq83h5zhnhj6mg0d7kr35nphzd2/liverysol` (height 1457962)
+
+Play-through: 41 calls (8 direct `hall.Claim` calls and 9 `Solve` calls whose realms claim in the same transaction), 3 funding transfers. Result on the board: 17 claims across 9 challenges by 3 players.
 
 ## Fair play and solutions
 

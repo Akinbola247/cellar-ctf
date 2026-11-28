@@ -59,10 +59,12 @@ const go = async (url) => {
 await go(site);
 await caption("Cellar: a capture-the-flag wargame for Gno, played on the gno.land Onyx testnet.", 3800);
 await caption("Eight live realms, each with a flaw the Gno docs warn about. Break one, then claim the flag in the hall.", 3800);
-await glide(820);
-await caption("The racks: grade, the Gno semantic each one teaches, current value and first blood. All read from the chain.", 4000);
-await glide(1500);
-await caption("Standings and the feed of last pours come from the hall realm's JSON pages.", 3600);
+await glide(560);
+await caption("Break, claim, climb. Everything on these pages is read live from the chain.", 3400);
+await go(`${site}challenges/`);
+await caption("Challenges: graded Easy to Hard, each teaching one Gno semantic, with value and first blood.", 4000);
+await glide(900);
+await caption("The community cellar holds challenges written by players with the flag package.", 3400);
 
 await go(hall);
 await caption("The scoreboard is itself a realm. Its Render is a complete game UI on gnoweb.", 3800);
@@ -71,7 +73,7 @@ await caption("Challenges, standings and recent solves, straight from Render.", 
 await go(`${hall}:c/livery`);
 await caption("Each challenge has a page: its brief, its realm and source, and who solved it first.", 3600);
 
-await go(`${site}#/c/label`);
+await go(`${site}challenges/label/`);
 await caption("On the site, The Forged Label: an Easy challenge played from your wallet.", 3400);
 await glide(520);
 await caption("The source viewer reads the deployed realm with vm/qfile. This is the code you are up against.", 3800);
@@ -87,18 +89,24 @@ await page.getByRole("button", { name: "Where should I start reading?" }).click(
 await page.waitForTimeout(1400);
 await caption("With WebGPU it also runs a small model inside the browser with WebLLM: no API key, nothing leaves the machine.", 4200);
 
-await go(`${site}#/c/livery`);
+await go(`${site}challenges/livery/`);
 await caption("Borrowed Livery, a Hard challenge: some flaws can only be reached from code of your own.", 3600);
 await glide(1180);
 await caption("So the page has an editor with a skeleton. Deploy it under your address and call Solve.", 3400);
 await caption("On gno.land only you can deploy under your namespace, so the hall can credit you safely.", 3600);
 
-await go(`${site}#/p/${ash}`);
+await go(`${site}leaderboard/`);
+await caption("The leaderboard: this season and all time, computed by the hall realm on every read.", 3600);
+await go(`${site}players/${ash}/`);
 await caption("Claims are verified: the hall asks the challenge whether this player captured it.", 3600);
 await glide(420);
 await caption("Points decay as more players solve; first blood earns a bonus; each solve mints a GRC721 badge.", 3800);
 
-await go(`${site}#/author`);
+await go(`${site}solves/`);
+await caption("Every solve, live: block, player, challenge, and what it is worth today.", 3400);
+await go(`${site}learn/`);
+await caption("Learn: Adena setup, the faucet, playing from a terminal, scoring, badges and seasons.", 3600);
+await go(`${site}author/`);
 await caption("The flag package is public. Anyone can author a challenge and enlist it with the hall.", 3600);
 await go(`${hall}:community`);
 await caption("The Corkscrew was written from a second account, imported the package, and was approved by the curator.", 4200);
