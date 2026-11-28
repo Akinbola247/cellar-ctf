@@ -9,7 +9,6 @@ Cellar is eight live realms on the gno.land **Onyx testnet** (`onyx-1`), each wi
 The hall is also a library. Anyone can write a challenge by importing `gno.land/p/<ns>/cellar/flag` and enlisting it; the curator reviews it and it joins the board. A community challenge written from a second account is already listed.
 
 - **Play:** https://akinbola247.github.io/cellar-ctf/
-- **Demo video:** [`demo/cellar-walkthrough.mp4`](demo/cellar-walkthrough.mp4) (2:42, recorded from the live site)
 - **The hall on gnoweb:** https://onyx.testnets.gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/hall
 - **Realm path:** `gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/hall`
 - **Package path:** `gno.land/p/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/flag`
